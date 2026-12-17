@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookShelf — личная библиотека и каталог книг">
+  <title>BookShelf — личная библиотека</title>
+  <link rel="preconnect" href="https://openlibrary.org">
+  <link rel="preconnect" href="https://covers.openlibrary.org">
+  <link rel="stylesheet" href="./src/css/styles.css">
+  <script type="module" src="./src/js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="BookShelf — главная"><span class="brand-mark">B</span><span>BookShelf</span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <button class="nav-link active" data-view="catalog">Каталог</button>
+      <button class="nav-link" data-view="library">Моя библиотека <span id="library-count" class="nav-count">0</span></button>
+      <button class="nav-link" data-view="favorites">Избранное <span id="favorite-count" class="nav-count">0</span></button>
+    </nav>
+    <span class="top-note">Личное пространство для чтения</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ВАША КОЛЛЕКЦИЯ КНИГ</p>
+        <h1 id="page-title">Найдите следующую любимую книгу</h1>
+        <p id="page-subtitle" class="muted">Ищите издания в открытом каталоге и сохраняйте их в своей библиотеке.</p>
+      </div>
+      <div class="intro-stat"><span class="stat-number" id="total-count">0</span><span class="stat-label">книг в библиотеке</span></div>
+    </section>
+
+    <section id="search-panel" class="search-panel" aria-label="Поиск книг">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search-input" type="search" placeholder="Название книги, автор или тема..." autocomplete="off">
+        <button id="clear-search" class="clear-search" type="button" aria-label="Очистить поиск" hidden>×</button>
+      </label>
+      <button id="search-button" class="button button-primary">Найти книги</button>
+    </section>
+
+    <section class="toolbar" aria-label="Управление списком">
+      <div class="toolbar-left">
+        <span id="result-label" class="result-label">Популярные запросы</span>
+        <select id="sort-select" aria-label="Сортировка">
+          <option value="relevance">По релевантности</option>
+          <option value="title">По названию</option>
+          <option value="year-desc">Сначала новые</option>
+          <option value="year-asc">Сначала старые</option>
+        </select>
+      </div>
+      <div class="toolbar-right">
+        <select id="status-filter" aria-label="Фильтр по статусу" hidden>
+          <option value="all">Все книги</option>
+          <option value="planned">В планах</option>
+          <option value="reading">Читаю</option>
+          <option value="finished">Прочитано</option>
+        </select>
+      </div>
+    </section>
+
+    <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+    <section id="book-grid" class="book-grid" aria-label="Список книг"></section>
+    <div id="pagination" class="pagination"></div>
+  </main>
+
+  <footer class="footer"><span>BookShelf</span><span>Данные каталога: Open Library · Ваши списки хранятся в этом браузере</span></footer>
+
+  <dialog id="book-dialog" class="book-dialog">
+    <button class="dialog-close" id="dialog-close" aria-label="Закрыть">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
